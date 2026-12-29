@@ -40,7 +40,7 @@
     "reason": "This is a static Open Agentic Web bundle hosted over HTTPS; peer agents call its public read tools through the browser action bridge."
   },
   "theme": {
-    "primary": "#173b2f"
+    "primary": "#1a1919"
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",
