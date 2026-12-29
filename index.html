@@ -3,191 +3,228 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CommonsBench — Open Agentic Community Tool Library &amp; Repair Co-op</title>
-  <meta name="description" content="Borrow neighborhood tools for $0, book mentored repair benches, and collaborate with a 3-agent Open Agentic Web steward right in your browser." />
+  <title>CommonsBench — Neighborhood Tool Library &amp; Repair Co-op</title>
+  <meta name="description" content="Borrow neighborhood tools for $0, book mentored repair benches, and work with an open browser-native steward." />
   <link rel="agent-manifest" href="./agent-manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="module" src="./js/app.js"></script>
   <script type="module" src="./site.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="shell header-inner">
-      <div class="brand-lockup">
-        <span class="brand-mark" aria-hidden="true">CB</span>
-        <div>
-          <div class="brand-name">CommonsBench</div>
-          <div class="brand-sub">Community Tool Library &amp; Repair Co-op</div>
-        </div>
-      </div>
-      <nav class="top-nav" aria-label="Primary">
-        <a href="#catalog">Tool Library</a>
-        <a href="#benches">Repair Benches</a>
-        <a href="#reserve">Reserve / Manage</a>
-        <a href="#assistant" class="nav-cta">Ask AI Steward</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a href="#" class="wordmark">
+        <span class="stamp">CB</span>
+        <span class="wordmark-text">CommonsBench</span>
+        <span class="wordmark-meta">Est. East Harbor · No. 412</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#catalog">01 Catalog</a>
+        <a href="#benches">02 Benches</a>
+        <a href="#reserve">03 Ledger</a>
+        <a href="#assistant" class="nav-steward">04 Steward</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
-    <div class="shell hero-grid">
-      <div>
-        <div class="oaw-pill">Open Agentic Web MVP · 3-Agent Browser Runtime · Zero Walled Garden</div>
-        <h1>Borrow the tool you need once. Fix what deserves another decade.</h1>
-        <p class="hero-copy">
-          CommonsBench is a neighborhood lending library and mentored repair workshop. Browse manually or describe
-          your broken chair, lamp, faucet, or bicycle to our <strong>Open Agentic Web Steward</strong>—running
-          directly in your browser with grounded inventory tools and human-confirmed checkout.
+    <div class="shell hero-layout">
+      <div class="hero-editorial">
+        <p class="eyebrow">East Harbor Co-op · Tue–Sun 09:00–19:00</p>
+        <h1>Borrow the tool once.<br /><em>Keep the object</em> for decades.</h1>
+        <p class="hero-lede">
+          A neighborhood lending library and mentored repair workshop. Pick tools straight from the shelf below,
+          or describe what broke to our in-browser steward—built on the Open Agentic Web with human-confirmed checkout.
         </p>
-        <div id="hero-stats" class="hero-stats"></div>
-        <div class="hero-actions">
-          <a href="#assistant" class="btn-primary">Ask the AI Steward</a>
-          <button type="button" id="toggle-spec-inspector" class="btn-outline">Inspect Open Agentic Web Spec</button>
+
+        <div id="hero-stats" class="stat-ledger" aria-label="Workshop availability"></div>
+
+        <div class="hero-cta-row">
+          <a href="#assistant" class="btn-solid">Open Workshop Steward</a>
+          <a href="#catalog" class="btn-ghost">Browse 10 Tools</a>
+          <button type="button" id="toggle-spec-inspector" class="btn-link">Inspect Agent Spec &rarr;</button>
         </div>
       </div>
-      <aside class="hero-card" aria-label="Co-op quick facts">
-        <h2>How CommonsBench Works</h2>
-        <ul>
-          <li><strong>$0 rental fee</strong> for 1–7 days (up to 4 tools per kit).</li>
-          <li><strong>Refundable deposit</strong> settled in person at pickup—never charged online.</li>
-          <li><strong>Free mentored repair benches</strong> with cabinetmakers, electricians, and bike mechanics.</li>
-          <li><strong>Open &amp; interoperable:</strong> publishes <code>agent-manifest.json</code>, <code>commons_bench.network.json</code>, and cross-origin bridge reads.</li>
-        </ul>
-        <p class="hero-loc">412 Cedar Alley, East Harbor · Tue–Sun 09:00–19:00</p>
-      </aside>
+
+      <figure class="hero-frame">
+        <img src="./img/hero-workshop.jpg" alt="Sunlit wooden workbench inside CommonsBench with bar clamps, orbital sander, brass caliper, and pegboard wall" />
+        <figcaption>
+          <span>412 CEDAR ALLEY · BENCH A &amp; LENDING SHELF</span>
+          <span>$0 RENTAL · DEPOSIT AT DESK</span>
+        </figcaption>
+      </figure>
     </div>
 
-    <div id="spec-inspector-panel" class="shell spec-panel" hidden>
+    <div id="spec-inspector-panel" class="shell spec-drawer" hidden>
+      <div class="spec-drawer-head">
+        <strong>Open Agentic Web Live Inspector</strong>
+        <span>Published static manifests · <code>Access-Control-Allow-Origin: *</code></span>
+      </div>
       <div class="spec-grid">
         <div>
-          <h3>Live <code>agent-manifest.json</code></h3>
+          <h3><code>agent-manifest.json</code></h3>
           <pre id="spec-manifest-preview">Loading manifest…</pre>
         </div>
         <div>
-          <h3>3-Agent Graph (<code>commons_bench.network.json</code>)</h3>
+          <h3><code>commons_bench.network.json</code> (3-Agent Graph)</h3>
           <pre id="spec-network-preview">Loading network…</pre>
         </div>
       </div>
     </div>
   </section>
 
-  <main class="shell main-layout">
-    <section id="assistant" class="assistant card-section" aria-labelledby="assistant-heading">
-      <div class="section-head">
+  <div class="rules-strip">
+    <div class="shell rules-strip-inner">
+      <div><strong>Up to 4 tools</strong> · 1 to 7 days · $0 rental fee</div>
+      <div><strong>Refundable deposit</strong> · Settled in person at pickup</div>
+      <div><strong>Free mentor seats</strong> · Wood, electrical, bike &amp; textile</div>
+      <div><strong>Open protocol</strong> · Cross-origin read bridge enabled</div>
+    </div>
+  </div>
+
+  <main class="shell content-flow">
+    <section id="catalog" class="band" aria-labelledby="catalog-heading">
+      <div class="band-head">
         <div>
-          <h2 id="assistant-heading">Ask CommonsBench Steward</h2>
-          <p class="section-lead">
-            Describe what broke—our 3-agent network (<code>commons_steward</code> → <code>repair_advisor</code> &amp;
-            <code>lending_clerk</code>) matches real tools in stock, quotes your refundable deposit, stages your kit,
-            and reserves or cancels loans with your confirmation.
-          </p>
+          <span class="band-index">01 / LENDING CATALOG</span>
+          <h2 id="catalog-heading">Tools Ready on the Shelf</h2>
         </div>
-        <div class="agent-badges">
-          <span>commons_steward</span>
-          <span>repair_advisor</span>
-          <span>lending_clerk</span>
+        <div class="catalog-controls">
+          <input id="tool-search" type="search" placeholder="Filter by tool or repair (chair, kettle, bike)…" aria-label="Search tools" />
         </div>
       </div>
-      <p class="assistant-note">
-        Your messages and this page's catalog data go directly from your browser to the LLM provider you configure below
-        (BYOK: Otari, OpenAI, OpenRouter, Anthropic, or local Ollama). Every irreversible checkout or cancellation opens
-        a confirmation dialog before executing.
-      </p>
-      <p id="assistant-status" role="status">
-        Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.
-      </p>
-      <div id="agent-app">
-        <div data-ns-slot="header"></div>
-        <div class="assistant-panels">
-          <div data-ns-slot="chat"></div>
-          <div data-ns-slot="agents"></div>
-        </div>
-        <div data-ns-slot="settings"></div>
-      </div>
+      <div id="category-chips" class="filter-bar"></div>
+      <div id="tool-grid" class="catalog-grid"></div>
     </section>
 
-    <section id="catalog" class="card-section" aria-labelledby="catalog-heading">
-      <div class="section-head">
+    <section id="benches" class="band" aria-labelledby="benches-heading">
+      <div class="band-head">
         <div>
-          <h2 id="catalog-heading">Borrowable Tool Library</h2>
-          <p class="section-lead">Every card reflects live stock shared with both manual clicks and the AI steward's grounded tools.</p>
+          <span class="band-index">02 / WORKSHOP SCHEDULE</span>
+          <h2 id="benches-heading">Mentored Repair Benches</h2>
         </div>
-        <input id="tool-search" type="search" placeholder="Search tools (e.g. sander, solder, bike)…" aria-label="Search tools" />
+        <p class="band-note">Bring your broken lamp, chair, coat, or bicycle. Seats are free alongside a trade steward.</p>
       </div>
-      <div id="category-chips" class="chip-row"></div>
-      <div id="tool-grid" class="tool-grid"></div>
+      <div id="bench-grid" class="bench-table"></div>
     </section>
 
-    <section id="benches" class="card-section" aria-labelledby="benches-heading">
-      <div class="section-head">
+    <section id="reserve" class="band" aria-labelledby="reserve-heading">
+      <div class="band-head">
         <div>
-          <h2 id="benches-heading">Mentored Repair Bench Sessions</h2>
-          <p class="section-lead">Reserve a free seat alongside a volunteer trade mentor (2027-01-07 through 2027-01-10).</p>
+          <span class="band-index">03 / LENDING LEDGER</span>
+          <h2 id="reserve-heading">Project Kit &amp; Desk Reservations</h2>
         </div>
-      </div>
-      <div id="bench-grid" class="bench-grid"></div>
-    </section>
-
-    <section id="reserve" class="two-col" aria-label="Reserve and manage loans">
-      <div class="card-section">
-        <h2>Project Kit &amp; Desk Reservation</h2>
-        <div id="staged-kit-summary" class="kit-box"></div>
-        <form id="reservation-form" class="form-grid">
-          <label>Pickup date <input type="date" name="pickupDate" value="2027-01-07" min="2027-01-05" required /></label>
-          <label>Pickup window
-            <select name="pickupWindow">
-              <option value="09:00–11:00">09:00–11:00</option>
-              <option value="11:00–13:00">11:00–13:00</option>
-              <option value="13:00–16:00" selected>13:00–16:00</option>
-              <option value="16:00–19:00">16:00–19:00</option>
-            </select>
-          </label>
-          <label>Loan length
-            <select name="days">
-              <option value="1">1 day</option>
-              <option value="2">2 days</option>
-              <option value="3" selected>3 days</option>
-              <option value="5">5 days</option>
-              <option value="7">7 days</option>
-            </select>
-          </label>
-          <label>First name <input type="text" name="firstName" placeholder="Maya" required /></label>
-          <label>Last name <input type="text" name="lastName" placeholder="Lin" required /></label>
-          <label>Email <input type="email" name="email" placeholder="maya.lin@example.com" required /></label>
-          <label class="full">What are you repairing? <input type="text" name="projectNote" placeholder="e.g. Dining chair leg or kettle fuse" /></label>
-          <div class="full">
-            <button type="submit" class="btn-primary">Confirm Reservation ($0 Rental)</button>
-            <p id="reservation-feedback" role="status"></p>
-          </div>
-        </form>
-        <div id="latest-receipt" class="receipt-box" hidden></div>
+        <p class="band-note">Manual clicks and AI steward tool calls share this exact live ledger.</p>
       </div>
 
-      <div class="stack-col">
-        <div class="card-section">
-          <h2>Manage My Reservation</h2>
-          <p class="section-lead">Try sample codes <code>CB-4M9R</code> (last name <code>Tanaka</code>) or <code>CB-8V2K</code> (<code>Okafor</code> — same-day bench).</p>
-          <form id="lookup-form" class="inline-form">
-            <input type="text" name="code" placeholder="CB-4M9R" required aria-label="Confirmation code" />
-            <input type="text" name="lastName" placeholder="Last name" required aria-label="Last name" />
-            <button type="submit" class="btn-outline">Look Up</button>
+      <div class="ledger-split">
+        <div class="ledger-pane">
+          <h3 class="pane-title">Current Project Kit</h3>
+          <div id="staged-kit-summary" class="kit-sheet"></div>
+
+          <form id="reservation-form" class="ledger-form">
+            <label>Pickup date
+              <input type="date" name="pickupDate" value="2027-01-07" min="2027-01-05" required />
+            </label>
+            <label>Pickup window
+              <select name="pickupWindow">
+                <option value="09:00–11:00">09:00–11:00</option>
+                <option value="11:00–13:00">11:00–13:00</option>
+                <option value="13:00–16:00" selected>13:00–16:00</option>
+                <option value="16:00–19:00">16:00–19:00</option>
+              </select>
+            </label>
+            <label>Loan duration
+              <select name="days">
+                <option value="1">1 day</option>
+                <option value="2">2 days</option>
+                <option value="3" selected>3 days</option>
+                <option value="5">5 days</option>
+                <option value="7">7 days</option>
+              </select>
+            </label>
+            <label>First name
+              <input type="text" name="firstName" placeholder="Maya" required />
+            </label>
+            <label>Last name
+              <input type="text" name="lastName" placeholder="Lin" required />
+            </label>
+            <label>Email
+              <input type="email" name="email" placeholder="maya.lin@example.com" required />
+            </label>
+            <label class="span-2">Project note (optional)
+              <input type="text" name="projectNote" placeholder="Regluing oak dining chair leg" />
+            </label>
+            <div class="span-2 form-submit-row">
+              <button type="submit" class="btn-solid">Lock Reservation ($0 Rental)</button>
+              <span id="reservation-feedback" role="status"></span>
+            </div>
           </form>
-          <div id="lookup-result"></div>
+          <div id="latest-receipt" class="receipt-slip" hidden></div>
         </div>
 
-        <div class="card-section">
-          <h2>Live Shared State Activity</h2>
-          <p class="section-lead">Updates identically whether triggered by page clicks or agent tool calls.</p>
-          <ul id="live-activity" class="activity-list"></ul>
+        <div class="ledger-side">
+          <div class="ledger-pane">
+            <h3 class="pane-title">Look Up or Cancel a Loan</h3>
+            <p class="pane-sub">Demo codes: <code>CB-4M9R</code> (Tanaka, free cancel) · <code>CB-8V2K</code> (Okafor, $5 same-day bench fee).</p>
+            <form id="lookup-form" class="lookup-row">
+              <input type="text" name="code" placeholder="CB-4M9R" required aria-label="Confirmation code" />
+              <input type="text" name="lastName" placeholder="Last name" required aria-label="Last name" />
+              <button type="submit" class="btn-ghost">Look Up</button>
+            </form>
+            <div id="lookup-result"></div>
+          </div>
+
+          <div class="ledger-pane">
+            <h3 class="pane-title">Desk Activity Log</h3>
+            <ul id="live-activity" class="log-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="assistant" class="band assistant" aria-labelledby="assistant-heading">
+      <div class="band-head">
+        <div>
+          <span class="band-index">04 / OPEN AGENTIC STEWARD</span>
+          <h2 id="assistant-heading">Ask the Workshop Steward</h2>
+        </div>
+        <p class="band-note">
+          Runs locally in your browser via your own LLM key (Otari, OpenAI, OpenRouter, Anthropic, or Ollama).
+          Every reservation or cancellation asks your confirmation first.
+        </p>
+      </div>
+
+      <div class="steward-shell">
+        <div class="steward-meta-bar">
+          <p id="assistant-status" role="status">Connecting workshop steward…</p>
+          <p class="assistant-note">Messages &amp; catalog state go only to the provider you configure below.</p>
+        </div>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>CommonsBench Tool Library &amp; Repair Co-op · Built for the Open Agentic Web Challenge</span>
-      <span>Public manifests: <a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./commons_bench.network.json">commons_bench.network.json</a> · <a href="./links.json">links.json</a></span>
+  <footer class="colophon">
+    <div class="shell colophon-inner">
+      <div>
+        <strong>CommonsBench</strong> · 412 Cedar Alley, East Harbor · Built for the Open Agentic Web Challenge
+      </div>
+      <div class="colophon-links">
+        <a href="./agent-manifest.json">agent-manifest.json</a>
+        <a href="./commons_bench.network.json">commons_bench.network.json</a>
+        <a href="./links.json">links.json</a>
+      </div>
     </div>
   </footer>
 </body>

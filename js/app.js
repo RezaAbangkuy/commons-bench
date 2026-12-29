@@ -3,6 +3,19 @@
 import { CoopData } from "./catalog-data.js";
 import { formatUsd, LibraryEngine } from "./library-engine.js";
 
+const TOOL_ICONS = {
+  "orbital-sander": `<svg viewBox="0 0 36 36"><rect x="6" y="23" width="24" height="5" rx="1"/><path d="M10 23v-6c0-4 3-7 8-7s8 3 8 7v6"/><path d="M13 10h10"/><circle cx="18" cy="17" r="2.2"/></svg>`,
+  "bar-clamp-set": `<svg viewBox="0 0 36 36"><line x1="6" y1="18" x2="30" y2="18"/><path d="M10 18V8h5v10"/><path d="M22 18V9h5v9"/><path d="M22 18v8h4"/><circle cx="26" cy="26" r="2"/></svg>`,
+  "cordless-drill": `<svg viewBox="0 0 36 36"><path d="M6 12h16v8H6z"/><path d="M22 14h6l2 2-2 2h-6"/><path d="M12 20l-2 10h6l2-10"/><line x1="28" y1="16" x2="33" y2="16"/></svg>`,
+  "jigsaw-pro": `<svg viewBox="0 0 36 36"><path d="M7 22h22"/><path d="M9 22l2-10h14l3 5v5"/><path d="M24 22v8l-2-2 2-2-2-2"/><path d="M14 12V8h7v4"/></svg>`,
+  "soldering-station": `<svg viewBox="0 0 36 36"><rect x="5" y="18" width="12" height="11"/><circle cx="11" cy="23.5" r="2.5"/><path d="M17 24c4 0 5-4 8-7l6-6"/><path d="M25 11l3 3"/></svg>`,
+  "digital-multimeter": `<svg viewBox="0 0 36 36"><rect x="9" y="5" width="18" height="26" rx="1"/><rect x="12" y="8" width="12" height="7"/><circle cx="18" cy="21" r="4"/><line x1="18" y1="21" x2="21" y2="19"/></svg>`,
+  "basin-wrench-kit": `<svg viewBox="0 0 36 36"><line x1="18" y1="12" x2="18" y2="30"/><line x1="11" y1="30" x2="25" y2="30"/><path d="M12 10c0-3 3-5 6-5s6 2 6 5l-3 3h-6z"/></svg>`,
+  "drain-auger": `<svg viewBox="0 0 36 36"><circle cx="16" cy="18" r="9"/><circle cx="16" cy="18" r="3"/><path d="M25 18h6"/><path d="M16 9V5h5"/></svg>`,
+  "bike-tune-kit": `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="11"/><circle cx="18" cy="18" r="2.5"/><line x1="18" y1="7" x2="18" y2="29"/><line x1="7" y1="18" x2="29" y2="18"/><line x1="10" y1="10" x2="26" y2="26"/></svg>`,
+  "heavy-sewing-machine": `<svg viewBox="0 0 36 36"><path d="M6 27h24v-4H14v-9h10v9"/><path d="M10 14h16V9H10z"/><line x1="10" y1="14" x2="10" y2="22"/><circle cx="26" cy="12" r="2"/></svg>`,
+};
+
 class CommonsPage {
   constructor() {
     this.engine = new LibraryEngine();
@@ -145,7 +158,7 @@ class CommonsPage {
           this.showFormMessage(result.reason, true);
         } else {
           resForm.reset();
-          this.showFormMessage(`Confirmed! Code ${result.reservation.code} — refundable deposit ${result.reservation.deposit} settled at pickup.`, false);
+          this.showFormMessage(`Confirmed ${result.reservation.code} — refundable deposit ${result.reservation.deposit} at desk.`, false);
         }
       });
     }
@@ -170,11 +183,11 @@ class CommonsPage {
         const open = specPanel.hasAttribute("hidden");
         if (open) {
           specPanel.removeAttribute("hidden");
-          specBtn.textContent = "Hide Open Agentic Web Spec";
+          specBtn.textContent = "Hide Agent Spec ×";
           await this.loadSpecPreview();
         } else {
           specPanel.setAttribute("hidden", "");
-          specBtn.textContent = "Inspect Open Agentic Web Spec";
+          specBtn.textContent = "Inspect Agent Spec →";
         }
       });
     }
@@ -248,7 +261,7 @@ class CommonsPage {
         <p>Pickup: ${this.esc(r.pickupDate)} (${this.esc(r.pickupWindow)}) · Due: ${this.esc(r.dueDate)}</p>
         <p>Tools: ${this.esc(r.tools.join(", ") || "None")}${r.bench ? ` · Bench: ${this.esc(r.bench)}` : ""}</p>
         <p>Deposit: ${this.esc(r.deposit)} · Cancellation fee today: <strong>${this.esc(c.fee)}</strong> (${this.esc(c.rule)})</p>
-        ${canCancel ? `<button type="button" class="btn-outline" id="btn-cancel-found">Cancel Reservation (${this.esc(c.fee)} fee)</button>` : ""}
+        ${canCancel ? `<button type="button" class="btn-ghost" id="btn-cancel-found">Cancel Reservation (${this.esc(c.fee)} fee)</button>` : ""}
       </div>
     `;
     const btn = box.querySelector("#btn-cancel-found");
@@ -288,27 +301,31 @@ class CommonsPage {
     grid.innerHTML = tools.map((t) => {
       const picked = staged.includes(t.id);
       const oos = t.available < 1;
+      const icon = TOOL_ICONS[t.id] || TOOL_ICONS["cordless-drill"];
       return `
         <article class="tool-card ${picked ? "selected" : ""}">
-          <div class="tool-top">
-            <span class="cat-tag">${this.esc(t.category)}</span>
-            <span class="stock-tag ${oos ? "oos" : ""}">${t.available} in stock</span>
+          <div class="tool-art-row">
+            <div class="tool-svg-box" aria-hidden="true">${icon}</div>
+            <div class="tool-tags">
+              <span class="cat-tag">${this.esc(t.category)}</span>
+              <span class="stock-tag ${oos ? "oos" : ""}">${t.available} on shelf</span>
+            </div>
           </div>
           <h3>${this.esc(t.name)}</h3>
           <p class="tool-desc">${this.esc(t.summary)}</p>
-          <p class="tool-meta">Includes: ${this.esc(t.included.join(" · "))}</p>
+          <p class="tool-meta">Case includes: ${this.esc(t.included.join(" · "))}</p>
           <div class="tool-foot">
             <div>
               <div class="dep">${this.esc(t.deposit)} deposit</div>
               <div class="tier">${this.esc(t.safetyTier)}</div>
             </div>
-            <button type="button" class="${picked ? "btn-picked" : "btn-primary"}" data-tool="${this.esc(t.id)}" ${oos && !picked ? "disabled" : ""}>
+            <button type="button" class="${picked ? "btn-picked" : "btn-solid"}" data-tool="${this.esc(t.id)}" ${oos && !picked ? "disabled" : ""}>
               ${picked ? "In Kit ✓" : "Add to Kit"}
             </button>
           </div>
         </article>
       `;
-    }).join("") || `<p class="empty">No tools match that filter.</p>`;
+    }).join("") || `<p class="muted" style="padding:20px;">No tools match that filter.</p>`;
 
     for (const btn of grid.querySelectorAll("button[data-tool]")) {
       btn.addEventListener("click", () => this.toggleToolInKit(btn.dataset.tool));
@@ -323,15 +340,16 @@ class CommonsPage {
       const picked = pickedId === b.id;
       const full = b.seatsFree < 1;
       return `
-        <article class="bench-card ${picked ? "selected" : ""}">
-          <div class="tool-top">
-            <span class="cat-tag">${this.esc(b.specialty)}</span>
-            <span class="stock-tag ${full ? "oos" : ""}">${b.seatsFree}/${b.seatsTotal} seats open</span>
+        <article class="bench-row ${picked ? "selected" : ""}">
+          <div class="bench-date">${this.esc(b.date)}<small>${this.esc(b.window)}</small></div>
+          <div class="bench-title">
+            <h3>${this.esc(b.name)}</h3>
+            <span>Mentor: ${this.esc(b.mentor)}</span>
           </div>
-          <h3>${this.esc(b.name)}</h3>
-          <p class="tool-meta">${this.esc(b.date)} · ${this.esc(b.window)} · Mentor: ${this.esc(b.mentor)}</p>
-          <button type="button" class="${picked ? "btn-picked" : "btn-outline"}" data-bench="${this.esc(b.id)}" ${full && !picked ? "disabled" : ""}>
-            ${picked ? "Bench Selected ✓" : "Reserve Seat ($0)"}
+          <div class="bench-spec">${this.esc(b.specialty)}</div>
+          <div class="bench-seats ${full ? "oos" : ""}">${b.seatsFree} of ${b.seatsTotal} seats open</div>
+          <button type="button" class="${picked ? "btn-picked" : "btn-ghost"}" data-bench="${this.esc(b.id)}" ${full && !picked ? "disabled" : ""}>
+            ${picked ? "Selected ✓" : "Reserve ($0)"}
           </button>
         </article>
       `;
@@ -351,7 +369,7 @@ class CommonsPage {
       : null;
 
     if (!q || !q.ok) {
-      box.innerHTML = `<p class="muted">No tools or repair bench staged yet. Click tools on the left or ask the AI Steward below to assemble a repair kit.</p>`;
+      box.innerHTML = `<p class="muted">No tools or bench staged yet. Pick from Section 01/02 or ask the Steward in Section 04 to assemble a kit.</p>`;
       return;
     }
 
@@ -361,10 +379,10 @@ class CommonsPage {
         ${q.bench ? `<li><span>Bench: ${this.esc(q.bench.name)} (${this.esc(q.bench.date)})</span><strong>$0.00</strong></li>` : ""}
       </ul>
       <div class="kit-totals">
-        <span>Rental fee: <strong>$0.00</strong></span>
+        <span>Rental: <strong>$0.00</strong></span>
         <span>Refundable deposit: <strong>${this.esc(q.deposit)}</strong></span>
       </div>
-      ${q.orientationRequired ? `<p class="ori-note">Includes 10-min free safety orientation for: ${this.esc(q.orientationTools.join(", "))}</p>` : ""}
+      ${q.orientationRequired ? `<p class="ori-note">Includes 10-min free safety check-off for: ${this.esc(q.orientationTools.join(", "))}</p>` : ""}
     `;
 
     const dateInput = document.querySelector('input[name="pickupDate"]');
@@ -380,7 +398,7 @@ class CommonsPage {
     if (!list) return;
     list.innerHTML = this.activityLog.length
       ? this.activityLog.map((e) => `<li>${this.esc(e.summary)}</li>`).join("")
-      : `<li class="muted">Ready. Manual UI clicks and agent tool calls update this state together.</li>`;
+      : `<li class="muted">Ledger ready. UI actions and agent tool calls update here in real time.</li>`;
   }
 
   renderStats() {
@@ -389,9 +407,9 @@ class CommonsPage {
     const totalAvail = this.engine.tools.reduce((s, t) => s + t.available, 0);
     const openSeats = this.engine.benches.reduce((s, b) => s + b.seatsFree, 0);
     el.innerHTML = `
-      <span><strong>${totalAvail}</strong> tools ready today</span>
-      <span><strong>${openSeats}</strong> mentored bench seats open</span>
-      <span><strong>$0</strong> member rental fee</span>
+      <span><strong>${totalAvail}</strong>tools on shelf</span>
+      <span><strong>${openSeats}</strong>mentor seats open</span>
+      <span><strong>$0</strong>member rental fee</span>
     `;
   }
 
