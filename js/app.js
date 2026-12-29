@@ -1,20 +1,22 @@
 // Browser UI controller for CommonsBench.
 // Exports App.page so site-actions.js and site.js share the exact same live state as manual UI clicks.
 import { CoopData } from "./catalog-data.js";
+import { CATEGORY_ICONS, TOOL_ICONS, UI_ICONS } from "./icons.js";
 import { formatUsd, LibraryEngine } from "./library-engine.js";
 
-const TOOL_ICONS = {
-  "orbital-sander": `<svg viewBox="0 0 36 36"><rect x="6" y="23" width="24" height="5" rx="1"/><path d="M10 23v-6c0-4 3-7 8-7s8 3 8 7v6"/><path d="M13 10h10"/><circle cx="18" cy="17" r="2.2"/></svg>`,
-  "bar-clamp-set": `<svg viewBox="0 0 36 36"><line x1="6" y1="18" x2="30" y2="18"/><path d="M10 18V8h5v10"/><path d="M22 18V9h5v9"/><path d="M22 18v8h4"/><circle cx="26" cy="26" r="2"/></svg>`,
-  "cordless-drill": `<svg viewBox="0 0 36 36"><path d="M6 12h16v8H6z"/><path d="M22 14h6l2 2-2 2h-6"/><path d="M12 20l-2 10h6l2-10"/><line x1="28" y1="16" x2="33" y2="16"/></svg>`,
-  "jigsaw-pro": `<svg viewBox="0 0 36 36"><path d="M7 22h22"/><path d="M9 22l2-10h14l3 5v5"/><path d="M24 22v8l-2-2 2-2-2-2"/><path d="M14 12V8h7v4"/></svg>`,
-  "soldering-station": `<svg viewBox="0 0 36 36"><rect x="5" y="18" width="12" height="11"/><circle cx="11" cy="23.5" r="2.5"/><path d="M17 24c4 0 5-4 8-7l6-6"/><path d="M25 11l3 3"/></svg>`,
-  "digital-multimeter": `<svg viewBox="0 0 36 36"><rect x="9" y="5" width="18" height="26" rx="1"/><rect x="12" y="8" width="12" height="7"/><circle cx="18" cy="21" r="4"/><line x1="18" y1="21" x2="21" y2="19"/></svg>`,
-  "basin-wrench-kit": `<svg viewBox="0 0 36 36"><line x1="18" y1="12" x2="18" y2="30"/><line x1="11" y1="30" x2="25" y2="30"/><path d="M12 10c0-3 3-5 6-5s6 2 6 5l-3 3h-6z"/></svg>`,
-  "drain-auger": `<svg viewBox="0 0 36 36"><circle cx="16" cy="18" r="9"/><circle cx="16" cy="18" r="3"/><path d="M25 18h6"/><path d="M16 9V5h5"/></svg>`,
-  "bike-tune-kit": `<svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="11"/><circle cx="18" cy="18" r="2.5"/><line x1="18" y1="7" x2="18" y2="29"/><line x1="7" y1="18" x2="29" y2="18"/><line x1="10" y1="10" x2="26" y2="26"/></svg>`,
-  "heavy-sewing-machine": `<svg viewBox="0 0 36 36"><path d="M6 27h24v-4H14v-9h10v9"/><path d="M10 14h16V9H10z"/><line x1="10" y1="14" x2="10" y2="22"/><circle cx="26" cy="12" r="2"/></svg>`,
+const SKU_PREFIX = {
+  Woodworking: "WD",
+  Electrical: "EL",
+  Plumbing: "PL",
+  "Bike Repair": "BK",
+  "Sewing & Fabric": "TX",
 };
+
+function moneyParts(cents) {
+  const whole = Math.floor(cents / 100);
+  const dec = String(cents % 100).padStart(2, "0");
+  return { whole, dec };
+}
 
 class CommonsPage {
   constructor() {
@@ -137,6 +139,17 @@ class CommonsPage {
       });
     }
 
+    for (const btn of document.querySelectorAll("#repair-presets .preset-btn")) {
+      btn.addEventListener("click", () => {
+        this.activeCategory = btn.dataset.cat || "All";
+        this.searchQuery = btn.dataset.query || "";
+        if (searchEl) searchEl.value = this.searchQuery;
+        this.renderCategoryChips();
+        this.renderTools();
+        document.querySelector("#catalog")?.scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
     const resForm = document.querySelector("#reservation-form");
     if (resForm) {
       resForm.addEventListener("submit", (e) => {
@@ -181,13 +194,14 @@ class CommonsPage {
     if (specBtn && specPanel) {
       specBtn.addEventListener("click", async () => {
         const open = specPanel.hasAttribute("hidden");
+        const label = specBtn.querySelector(".spec-label");
         if (open) {
           specPanel.removeAttribute("hidden");
-          specBtn.textContent = "Hide Agent Spec ×";
+          if (label) label.textContent = "Hide Agent Spec ×";
           await this.loadSpecPreview();
         } else {
           specPanel.setAttribute("hidden", "");
-          specBtn.textContent = "Inspect Agent Spec →";
+          if (label) label.textContent = "Inspect Agent Spec";
         }
       });
     }
@@ -260,7 +274,7 @@ class CommonsPage {
         </div>
         <p>Pickup: ${this.esc(r.pickupDate)} (${this.esc(r.pickupWindow)}) · Due: ${this.esc(r.dueDate)}</p>
         <p>Tools: ${this.esc(r.tools.join(", ") || "None")}${r.bench ? ` · Bench: ${this.esc(r.bench)}` : ""}</p>
-        <p>Deposit: ${this.esc(r.deposit)} · Cancellation fee today: <strong>${this.esc(c.fee)}</strong> (${this.esc(c.rule)})</p>
+        <p>Deposit: <strong>${this.esc(r.deposit)}</strong> · Cancellation fee today: <strong>${this.esc(c.fee)}</strong> (${this.esc(c.rule)})</p>
         ${canCancel ? `<button type="button" class="btn-ghost" id="btn-cancel-found">Cancel Reservation (${this.esc(c.fee)} fee)</button>` : ""}
       </div>
     `;
@@ -277,9 +291,10 @@ class CommonsPage {
     const wrap = document.querySelector("#category-chips");
     if (!wrap) return;
     const cats = ["All", ...CoopData.CATEGORIES];
-    wrap.innerHTML = cats.map((cat) => `
-      <button type="button" class="chip ${this.activeCategory === cat ? "active" : ""}" data-cat="${this.esc(cat)}">${this.esc(cat)}</button>
-    `).join("");
+    wrap.innerHTML = cats.map((cat) => {
+      const ico = cat === "All" ? UI_ICONS.wrench : (CATEGORY_ICONS[cat] || "");
+      return `<button type="button" class="chip ${this.activeCategory === cat ? "active" : ""}" data-cat="${this.esc(cat)}">${ico}<span>${this.esc(cat)}</span></button>`;
+    }).join("");
     for (const btn of wrap.querySelectorAll("button")) {
       btn.addEventListener("click", () => {
         this.activeCategory = btn.dataset.cat;
@@ -298,26 +313,34 @@ class CommonsPage {
     });
     const tools = res.ok ? res.tools : [];
     const staged = this.engine.stagedKit.toolIds;
-    grid.innerHTML = tools.map((t) => {
+    grid.innerHTML = tools.map((t, idx) => {
       const picked = staged.includes(t.id);
       const oos = t.available < 1;
-      const icon = TOOL_ICONS[t.id] || TOOL_ICONS["cordless-drill"];
+      const sku = `${SKU_PREFIX[t.category] || "TL"}-${String(idx + 1).padStart(2, "0")}`;
+      const { whole, dec } = moneyParts(t.depositCents);
+      const iconSvg = TOOL_ICONS[t.id] || UI_ICONS.wrench;
       return `
         <article class="tool-card ${picked ? "selected" : ""}">
-          <div class="tool-art-row">
-            <div class="tool-svg-box" aria-hidden="true">${icon}</div>
-            <div class="tool-tags">
+          <div class="tool-top-bar">
+            <div class="tool-code-row">
+              <span class="tool-icon-tile">${iconSvg}</span>
+              <span class="tool-sku">${this.esc(sku)}</span>
               <span class="cat-tag">${this.esc(t.category)}</span>
-              <span class="stock-tag ${oos ? "oos" : ""}">${t.available} on shelf</span>
             </div>
+            <span class="stock-tag ${oos ? "oos" : ""}">${t.available} on shelf</span>
           </div>
           <h3>${this.esc(t.name)}</h3>
           <p class="tool-desc">${this.esc(t.summary)}</p>
-          <p class="tool-meta">Case includes: ${this.esc(t.included.join(" · "))}</p>
+          <div class="included-chips">
+            ${t.included.map((item) => `<span>${this.esc(item)}</span>`).join("")}
+          </div>
           <div class="tool-foot">
-            <div>
-              <div class="dep">${this.esc(t.deposit)} deposit</div>
-              <div class="tier">${this.esc(t.safetyTier)}</div>
+            <div class="money-block">
+              <div class="money-main">
+                <span class="money-cur">$</span><span class="money-int">${whole}</span><span class="money-dec">.${dec}</span>
+                <span class="money-tag">$0/day</span>
+              </div>
+              <div class="money-sub"><strong>Refundable deposit</strong> · ${this.esc(t.safetyTier)}</div>
             </div>
             <button type="button" class="${picked ? "btn-picked" : "btn-solid"}" data-tool="${this.esc(t.id)}" ${oos && !picked ? "disabled" : ""}>
               ${picked ? "In Kit ✓" : "Add to Kit"}
@@ -325,7 +348,7 @@ class CommonsPage {
           </div>
         </article>
       `;
-    }).join("") || `<p class="muted" style="padding:20px;">No tools match that filter.</p>`;
+    }).join("") || `<p class="muted">No tools match that filter.</p>`;
 
     for (const btn of grid.querySelectorAll("button[data-tool]")) {
       btn.addEventListener("click", () => this.toggleToolInKit(btn.dataset.tool));
@@ -339,17 +362,18 @@ class CommonsPage {
     list.innerHTML = this.engine.benches.map((b) => {
       const picked = pickedId === b.id;
       const full = b.seatsFree < 1;
+      const catIco = CATEGORY_ICONS[b.specialty] || UI_ICONS.wrench;
       return `
         <article class="bench-row ${picked ? "selected" : ""}">
           <div class="bench-date">${this.esc(b.date)}<small>${this.esc(b.window)}</small></div>
           <div class="bench-title">
             <h3>${this.esc(b.name)}</h3>
-            <span>Mentor: ${this.esc(b.mentor)}</span>
+            <span>Mentor: <strong>${this.esc(b.mentor)}</strong></span>
           </div>
-          <div class="bench-spec">${this.esc(b.specialty)}</div>
-          <div class="bench-seats ${full ? "oos" : ""}">${b.seatsFree} of ${b.seatsTotal} seats open</div>
+          <div class="bench-spec">${catIco}<span>${this.esc(b.specialty)}</span></div>
+          <div class="bench-seats ${full ? "oos" : ""}">${b.seatsFree} of ${b.seatsTotal} open</div>
           <button type="button" class="${picked ? "btn-picked" : "btn-ghost"}" data-bench="${this.esc(b.id)}" ${full && !picked ? "disabled" : ""}>
-            ${picked ? "Selected ✓" : "Reserve ($0)"}
+            ${picked ? "Selected ✓" : "Reserve · $0"}
           </button>
         </article>
       `;
@@ -379,7 +403,7 @@ class CommonsPage {
         ${q.bench ? `<li><span>Bench: ${this.esc(q.bench.name)} (${this.esc(q.bench.date)})</span><strong>$0.00</strong></li>` : ""}
       </ul>
       <div class="kit-totals">
-        <span>Rental: <strong>$0.00</strong></span>
+        <span>Rental fee: <strong>$0.00</strong></span>
         <span>Refundable deposit: <strong>${this.esc(q.deposit)}</strong></span>
       </div>
       ${q.orientationRequired ? `<p class="ori-note">Includes 10-min free safety check-off for: ${this.esc(q.orientationTools.join(", "))}</p>` : ""}
@@ -398,7 +422,7 @@ class CommonsPage {
     if (!list) return;
     list.innerHTML = this.activityLog.length
       ? this.activityLog.map((e) => `<li>${this.esc(e.summary)}</li>`).join("")
-      : `<li class="muted">Ledger ready. UI actions and agent tool calls update here in real time.</li>`;
+      : `<li class="muted">Ledger ready. UI clicks and agent tool calls update here in real time.</li>`;
   }
 
   renderStats() {
@@ -407,9 +431,18 @@ class CommonsPage {
     const totalAvail = this.engine.tools.reduce((s, t) => s + t.available, 0);
     const openSeats = this.engine.benches.reduce((s, b) => s + b.seatsFree, 0);
     el.innerHTML = `
-      <span><strong>${totalAvail}</strong>tools on shelf</span>
-      <span><strong>${openSeats}</strong>mentor seats open</span>
-      <span><strong>$0</strong>member rental fee</span>
+      <div class="stat-item">
+        <div class="stat-val">${totalAvail}</div>
+        <div class="stat-label">tools ready on shelf</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">${openSeats}</div>
+        <div class="stat-label">mentor bench seats open</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val"><span class="cur">$</span>0<span class="cents">.00</span><span class="free-badge">FREE</span></div>
+        <div class="stat-label">member rental fee</div>
+      </div>
     `;
   }
 

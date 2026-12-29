@@ -8,7 +8,7 @@
   <link rel="agent-manifest" href="./agent-manifest.json" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <script type="module" src="./js/app.js"></script>
   <script type="module" src="./site.js"></script>
@@ -17,15 +17,20 @@
   <header class="masthead">
     <div class="shell masthead-inner">
       <a href="#" class="wordmark">
-        <span class="stamp">CB</span>
-        <span class="wordmark-text">CommonsBench</span>
+        <span class="brand-emblem" aria-hidden="true">
+          <svg class="icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256"><g fill="currentColor"><path d="M245.66 129L217 157.66a8 8 0 0 1-11.3 0L168.1 120l-28 28l-32-32l28-28L80 31.78a87.81 87.81 0 0 1 98.31 18l67.35 67.89a8 8 0 0 1 0 11.33" opacity=".28"/><path d="m251.34 112l-67.46-67.92a96.1 96.1 0 0 0-135.77 0l-.09.09L34.25 58.4a8 8 0 0 0 11.49 11.13l13.73-14.18a80 80 0 0 1 18.71-13.9L124.68 88l-96 96a16 16 0 0 0 0 22.63l20.69 20.69a16 16 0 0 0 22.63 0l96-96l14.34 14.34L200 163.3a16 16 0 0 0 22.63 0l28.69-28.69a16 16 0 0 0 .02-22.61M60.68 216L40 195.31l68-68L128.68 148Zm101.66-101.68L140 136.67L119.31 116l22.35-22.35a8 8 0 0 0 0-11.32L94.32 35a80 80 0 0 1 78.23 20.41l44.22 44.51L188 128.66l-14.34-14.34a8 8 0 0 0-11.32 0m49 37.66l-12-12L228 111.25l12 12Z"/></g></svg>
+        </span>
+        <span class="wordmark-text">Commons<strong>Bench</strong></span>
         <span class="wordmark-meta">East Harbor · No. 412</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#catalog">Catalog</a>
         <a href="#benches">Benches</a>
         <a href="#reserve">Ledger</a>
-        <a href="#assistant" class="nav-steward">AI Steward</a>
+        <a href="#assistant" class="nav-steward">
+          <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256"><g fill="currentColor"><path d="m194.82 151.43l-55.09 20.3l-20.3 55.09a7.92 7.92 0 0 1-14.86 0l-20.3-55.09l-55.09-20.3a7.92 7.92 0 0 1 0-14.86l55.09-20.3l20.3-55.09a7.92 7.92 0 0 1 14.86 0l20.3 55.09l55.09 20.3a7.92 7.92 0 0 1 0 14.86" opacity=".25"/><path d="M197.58 129.06L146 110l-19-51.62a15.92 15.92 0 0 0-29.88 0L78 110l-51.62 19a15.92 15.92 0 0 0 0 29.88L78 178l19 51.62a15.92 15.92 0 0 0 29.88 0L146 178l51.62-19a15.92 15.92 0 0 0 0-29.88ZM137 164.22a8 8 0 0 0-4.74 4.74L112 223.85L91.78 169a8 8 0 0 0-4.78-4.78L32.15 144L87 123.78a8 8 0 0 0 4.78-4.78L112 64.15L132.22 119a8 8 0 0 0 4.74 4.74L191.85 144ZM144 40a8 8 0 0 1 8-8h16V16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0V48h-16a8 8 0 0 1-8-8m104 48a8 8 0 0 1-8 8h-8v8a8 8 0 0 1-16 0v-8h-8a8 8 0 0 1 0-16h8v-8a8 8 0 0 1 16 0v8h8a8 8 0 0 1 8 8"/></g></svg>
+          Launch Steward
+        </a>
       </nav>
     </div>
   </header>
@@ -33,27 +38,48 @@
   <section class="hero">
     <div class="shell hero-layout">
       <div class="hero-editorial">
-        <p class="eyebrow">East Harbor Tool Co-op · Open Tue–Sun 09:00–19:00</p>
-        <h1>Borrow the tool once. Keep the object for decades.</h1>
+        <div class="eyebrow-row">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="eyebrow">East Harbor Co-op · Open Tue–Sun 09:00–19:00</span>
+        </div>
+        <h1>
+          Borrow the tool once.<br />
+          <span class="hero-serif">Keep the object</span> for decades.
+        </h1>
         <p class="hero-lede">
-          A neighborhood lending library and mentored repair workshop. Pick tools from the live shelf below,
-          or ask our in-browser steward—built on the Open Agentic Web with human-confirmed checkout.
+          A neighborhood <strong>lending library</strong> and <strong>mentored repair workshop</strong>.
+          Pick tools directly off our live shelf, or tell our browser-native
+          <strong>Open Agentic Web steward</strong> what broke—with explicit
+          <strong>human confirmation</strong> before any checkout.
         </p>
 
         <div class="hero-cta-row">
-          <a href="#assistant" class="btn-accent">Open Workshop Steward</a>
+          <a href="#assistant" class="btn-accent">
+            <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256"><g fill="currentColor"><path d="m194.82 151.43l-55.09 20.3l-20.3 55.09a7.92 7.92 0 0 1-14.86 0l-20.3-55.09l-55.09-20.3a7.92 7.92 0 0 1 0-14.86l55.09-20.3l20.3-55.09a7.92 7.92 0 0 1 14.86 0l20.3 55.09l55.09 20.3a7.92 7.92 0 0 1 0 14.86" opacity=".25"/><path d="M197.58 129.06L146 110l-19-51.62a15.92 15.92 0 0 0-29.88 0L78 110l-51.62 19a15.92 15.92 0 0 0 0 29.88L78 178l19 51.62a15.92 15.92 0 0 0 29.88 0L146 178l51.62-19a15.92 15.92 0 0 0 0-29.88ZM137 164.22a8 8 0 0 0-4.74 4.74L112 223.85L91.78 169a8 8 0 0 0-4.78-4.78L32.15 144L87 123.78a8 8 0 0 0 4.78-4.78L112 64.15L132.22 119a8 8 0 0 0 4.74 4.74L191.85 144ZM144 40a8 8 0 0 1 8-8h16V16a8 8 0 0 1 16 0v16h16a8 8 0 0 1 0 16h-16v16a8 8 0 0 1-16 0V48h-16a8 8 0 0 1-8-8m104 48a8 8 0 0 1-8 8h-8v8a8 8 0 0 1-16 0v-8h-8a8 8 0 0 1 0-16h8v-8a8 8 0 0 1 16 0v8h8a8 8 0 0 1 8 8"/></g></svg>
+            Open Workshop Steward
+            <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256"><path fill="currentColor" d="m224.49 136.49l-72 72a12 12 0 0 1-17-17L187 140H40a12 12 0 0 1 0-24h147l-51.49-51.52a12 12 0 0 1 17-17l72 72a12 12 0 0 1-.02 17.01"/></svg>
+          </a>
           <a href="#catalog" class="btn-dark">Browse 10 Tools</a>
-          <button type="button" id="toggle-spec-inspector" class="btn-link">Inspect Agent Spec &rarr;</button>
+          <button type="button" id="toggle-spec-inspector" class="btn-link">
+            <svg class="icon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256"><g fill="currentColor"><path d="M152 32v64a16 16 0 0 1-16 16H32a16 16 0 0 1-16-16V32a16 16 0 0 1 16-16h104a16 16 0 0 1 16 16" opacity=".2"/><path d="m58.34 101.66l-32-32a8 8 0 0 1 0-11.32l32-32a8 8 0 0 1 11.32 11.32L43.31 64l26.35 26.34a8 8 0 0 1-11.32 11.32m40 0a8 8 0 0 0 11.32 0l32-32a8 8 0 0 0 0-11.32l-32-32a8 8 0 0 0-11.32 11.32L124.69 64L98.34 90.34a8 8 0 0 0 0 11.32M200 40h-24a8 8 0 0 0 0 16h24v144H56v-64a8 8 0 0 0-16 0v64a16 16 0 0 0 16 16h144a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16"/></g></svg>
+            <span class="spec-label">Inspect Agent Spec</span>
+          </button>
         </div>
 
         <div id="hero-stats" class="stat-ledger" aria-label="Workshop availability"></div>
       </div>
 
       <figure class="hero-frame">
-        <img src="./img/hero-workshop.jpg" alt="Sunlit wooden workbench inside CommonsBench with bar clamps, orbital sander, brass caliper, and pegboard wall" />
+        <div class="hero-img-wrap">
+          <img src="./img/hero-workshop.jpg" alt="Sunlit wooden workbench inside CommonsBench with bar clamps, orbital sander, brass caliper, and pegboard wall" />
+          <div class="hero-overlay-tag">
+            <span class="live-dot" aria-hidden="true"></span>
+            <strong>BENCH A · LIVE SHELF</strong>
+          </div>
+        </div>
         <figcaption>
-          <span>412 Cedar Alley · Bench A &amp; Lending Shelf</span>
-          <span>$0 rental · Deposit settled in person</span>
+          <span><strong>412 Cedar Alley</strong> · East Harbor Workshop</span>
+          <span class="cap-money"><strong>$0.00</strong> rental · Refundable desk deposit</span>
         </figcaption>
       </figure>
     </div>
@@ -76,14 +102,32 @@
     </div>
   </section>
 
-  <div class="rules-strip">
+  <section class="rules-strip" aria-label="Quick repair presets">
     <div class="shell rules-strip-inner">
-      <div><strong>Up to 4 tools</strong><span>1 to 7 days · $0 member rental</span></div>
-      <div><strong>Refundable deposit</strong><span>Settled at pickup, never charged online</span></div>
-      <div><strong>Mentored benches</strong><span>Free seats with local trade stewards</span></div>
-      <div><strong>Open protocol</strong><span>Cross-origin read bridge enabled</span></div>
+      <div class="strip-label">
+        <span class="strip-kicker">QUICK REPAIR PRESETS</span>
+        <strong>What broke at home?</strong>
+      </div>
+      <div id="repair-presets" class="preset-row">
+        <button type="button" class="preset-btn" data-cat="Woodworking" data-query="">
+          <span class="preset-ico" aria-hidden="true"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256"><g fill="currentColor"><path d="M56 88V40a8 8 0 0 1 8-8h128a8 8 0 0 1 8 8v48a8 8 0 0 1-8 8H64a8 8 0 0 1-8-8m152 56H48a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8h160a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8" opacity=".25"/><path d="M208 136h-32v-32h16a16 16 0 0 0 16-16V40a16 16 0 0 0-16-16H64a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h16v32H48a16 16 0 0 0-16 16v16a16 16 0 0 0 16 16h8v40a8 8 0 0 0 16 0v-40h112v40a8 8 0 0 0 16 0v-40h8a16 16 0 0 0 16-16v-16a16 16 0 0 0-16-16M64 40h128v48H64Zm32 64h64v32H96Zm112 64H48v-16h160z"/></g></svg></span>
+          <span class="preset-copy"><strong>Snapped chair leg</strong><span>Clamps + Sander</span></span>
+        </button>
+        <button type="button" class="preset-btn" data-cat="Electrical" data-query="">
+          <span class="preset-ico" aria-hidden="true"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256"><g fill="currentColor"><path d="m96 240l16-80l-64-24L160 16l-16 80l64 24Z" opacity=".25"/><path d="M215.79 118.17a8 8 0 0 0-5-5.66L153.18 90.9l14.66-73.33a8 8 0 0 0-13.69-7l-112 120a8 8 0 0 0 3 13l57.63 21.61l-14.62 73.25a8 8 0 0 0 13.69 7l112-120a8 8 0 0 0 1.94-7.26M109.37 214l10.47-52.38a8 8 0 0 0-5-9.06L62 132.71l84.62-90.66l-10.46 52.38a8 8 0 0 0 5 9.06l52.8 19.8Z"/></g></svg></span>
+          <span class="preset-copy"><strong>Dead electric kettle</strong><span>Multimeter + Solder</span></span>
+        </button>
+        <button type="button" class="preset-btn" data-cat="Bike Repair" data-query="">
+          <span class="preset-ico" aria-hidden="true"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256"><g fill="currentColor"><path d="M248 160a40 40 0 1 1-40-40a40 40 0 0 1 40 40M48 120a40 40 0 1 0 40 40a40 40 0 0 0-40-40" opacity=".25"/><path d="M208 112a47.8 47.8 0 0 0-16.93 3.09L165.93 72H192a8 8 0 0 1 8 8a8 8 0 0 0 16 0a24 24 0 0 0-24-24h-40a8 8 0 0 0-6.91 12l11.65 20H99.26L82.91 60A8 8 0 0 0 76 56H48a8 8 0 0 0 0 16h23.41l13.71 23.51l-15.71 21.55a48.13 48.13 0 1 0 12.92 9.44l11.59-15.9l31.17 53.4a8 8 0 1 0 13.82-8l-30.32-52h57.48l11.19 19.17A48 48 0 1 0 208 112M80 160a32 32 0 1 1-20.21-29.74l-18.25 25a8 8 0 1 0 12.92 9.42l18.25-25A31.88 31.88 0 0 1 80 160m128 32a32 32 0 0 1-22.51-54.72l15.6 26.72a8 8 0 1 0 13.82-8l-15.61-26.79A32 32 0 1 1 208 192"/></g></svg></span>
+          <span class="preset-copy"><strong>Wobbly bike wheel</strong><span>Spoke &amp; Tune Kit</span></span>
+        </button>
+        <button type="button" class="preset-btn" data-cat="Sewing & Fabric" data-query="">
+          <span class="preset-ico" aria-hidden="true"><svg class="icon" xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 256 256"><g fill="currentColor"><path d="M40.2 95.8a28 28 0 1 1 39.6 0a28 28 0 0 1-39.6 0m0 64.4a28 28 0 1 0 39.6 0a28 28 0 0 0-39.6 0" opacity=".25"/><path d="M157.73 113.13a8 8 0 0 1 2.09-11.13l67.66-46.3a8 8 0 0 1 9 13.21l-67.67 46.3a7.9 7.9 0 0 1-4.51 1.4a8 8 0 0 1-6.57-3.48m80.87 85.09a8 8 0 0 1-11.12 2.08L136 137.7l-42.51 29.08a36 36 0 1 1-9-13.19L121.83 128l-37.39-25.59a35.86 35.86 0 1 1 9-13.19l143 97.87a8 8 0 0 1 2.16 11.13M80 180a20 20 0 1 0-5.86 14.14A19.85 19.85 0 0 0 80 180m-5.86-89.87a20 20 0 1 0-28.28 0a19.85 19.85 0 0 0 28.28 0"/></g></svg></span>
+          <span class="preset-copy"><strong>Torn canvas pack</strong><span>Heavy Denim Machine</span></span>
+        </button>
+      </div>
     </div>
-  </div>
+  </section>
 
   <main class="content-flow">
     <section id="catalog" class="band" aria-labelledby="catalog-heading">
@@ -91,10 +135,10 @@
         <div class="band-head">
           <div>
             <span class="band-index">01 · Lending Catalog</span>
-            <h2 id="catalog-heading">Tools ready on the shelf</h2>
+            <h2 id="catalog-heading">Tools ready <em>on the shelf</em></h2>
           </div>
           <div class="catalog-controls">
-            <input id="tool-search" type="search" placeholder="Search tool or repair (chair, kettle, bike)…" aria-label="Search tools" />
+            <input id="tool-search" type="search" placeholder="Filter by tool or repair (chair, kettle, bike)…" aria-label="Search tools" />
           </div>
         </div>
         <div id="category-chips" class="filter-bar"></div>
@@ -107,9 +151,9 @@
         <div class="band-head">
           <div>
             <span class="band-index">02 · Workshop Schedule</span>
-            <h2 id="benches-heading">Mentored repair benches</h2>
+            <h2 id="benches-heading">Mentored <em>repair benches</em></h2>
           </div>
-          <p class="band-note">Bring your broken lamp, chair, coat, or bicycle. Seats are free alongside a trade steward.</p>
+          <p class="band-note">Bring your broken lamp, chair, coat, or bicycle. Bench seats cost <strong>$0.00</strong> alongside a local trade steward.</p>
         </div>
         <div id="bench-grid" class="bench-table"></div>
       </div>
@@ -120,9 +164,9 @@
         <div class="band-head">
           <div>
             <span class="band-index">03 · Lending Ledger</span>
-            <h2 id="reserve-heading">Project kit &amp; desk reservations</h2>
+            <h2 id="reserve-heading">Project kit <em>&amp; reservations</em></h2>
           </div>
-          <p class="band-note">Manual clicks and AI steward tool calls share this exact live ledger.</p>
+          <p class="band-note">Manual clicks and AI steward tool calls share this exact live ledger—<strong>zero drift</strong>.</p>
         </div>
 
         <div class="ledger-split">
@@ -164,7 +208,7 @@
                 <input type="text" name="projectNote" placeholder="Regluing oak dining chair leg" />
               </label>
               <div class="span-2 form-submit-row">
-                <button type="submit" class="btn-accent">Confirm Reservation ($0)</button>
+                <button type="submit" class="btn-accent">Confirm Reservation · $0.00 Rental</button>
                 <span id="reservation-feedback" role="status"></span>
               </div>
             </form>
@@ -174,7 +218,7 @@
           <div class="ledger-side">
             <div class="ledger-pane">
               <h3 class="pane-title">Look up or cancel a loan</h3>
-              <p class="pane-sub">Demo codes: <code>CB-4M9R</code> (Tanaka, free cancel) · <code>CB-8V2K</code> (Okafor, $5 same-day bench fee).</p>
+              <p class="pane-sub">Try demo codes <code>CB-4M9R</code> (<strong>Tanaka</strong>, free) or <code>CB-8V2K</code> (<strong>Okafor</strong>, <strong>$5.00</strong> same-day bench fee).</p>
               <form id="lookup-form" class="lookup-row">
                 <input type="text" name="code" placeholder="CB-4M9R" required aria-label="Confirmation code" />
                 <input type="text" name="lastName" placeholder="Last name" required aria-label="Last name" />
@@ -184,7 +228,7 @@
             </div>
 
             <div class="ledger-pane">
-              <h3 class="pane-title">Desk activity log</h3>
+              <h3 class="pane-title">Live desk activity</h3>
               <ul id="live-activity" class="log-list"></ul>
             </div>
           </div>
@@ -197,18 +241,17 @@
         <div class="band-head">
           <div>
             <span class="band-index">04 · Open Agentic Steward</span>
-            <h2 id="assistant-heading">Ask the workshop steward</h2>
+            <h2 id="assistant-heading">Ask the <em>workshop steward</em></h2>
           </div>
           <p class="band-note">
-            Runs locally in your browser with your own LLM key (Otari, OpenAI, OpenRouter, Anthropic, or Ollama).
-            Every reservation or cancellation asks your confirmation first.
+            3 collaborating agents (<strong>commons_steward</strong>, <strong>repair_advisor</strong>, <strong>lending_clerk</strong>) running in your browser via BYOK.
           </p>
         </div>
 
         <div class="steward-shell">
           <div class="steward-meta-bar">
             <p id="assistant-status" role="status">Connecting workshop steward…</p>
-            <p class="assistant-note">Messages &amp; catalog state go only to the provider you configure below.</p>
+            <p class="assistant-note">Direct browser-to-provider BYOK · Human confirmation dialog on every booking or cancel.</p>
           </div>
           <div id="agent-app">
             <div data-ns-slot="header"></div>
@@ -225,7 +268,7 @@
 
   <footer class="colophon">
     <div class="shell colophon-inner">
-      <div><strong>CommonsBench</strong> · 412 Cedar Alley, East Harbor · Open Agentic Web Challenge</div>
+      <div><strong>CommonsBench</strong> · 412 Cedar Alley, East Harbor · Built for the Open Agentic Web Challenge</div>
       <div class="colophon-links">
         <a href="./agent-manifest.json">agent-manifest.json</a>
         <a href="./commons_bench.network.json">commons_bench.network.json</a>
