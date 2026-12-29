@@ -1,0 +1,86 @@
+{
+  "brand": "CommonsBench Community Steward",
+  "networks": [
+    {
+      "name": "commons_bench",
+      "front_man": "commons_steward",
+      "hocon": "./commons_bench.network.json",
+      "description": "Diagnose household repairs, assemble borrowable tool kits, check mentored repair bench slots, and reserve or cancel loans at CommonsBench.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "circular-economy",
+        "tool-library"
+      ],
+      "sample_queries": [
+        "My wooden dining chair leg snapped—which tools should I borrow, is there a woodworking bench open, and what is the refundable deposit?",
+        "Stage the orbital sander and parallel bar clamps for 3 days starting 2027-01-07 so I can review the kit.",
+        "Reserve the soldering station and digital multimeter for 2 days starting 2027-01-07, pickup 16:00–19:00, with the Thursday electronics bench. I am Maya Lin, maya.lin@example.com, fixing a dead lamp.",
+        "What would it cost to cancel reservation CB-8V2K under last name Okafor today?",
+        "Can you deliver a gas-powered chainsaw to my house and take my credit card online?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "CommonsBench answers visitors directly and shares public read actions with peer Open Agentic Websites via its action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "commons_bench",
+    "front_man": "commons_steward",
+    "available": false,
+    "reason": "This is a static Open Agentic Web bundle hosted over HTTPS; peer agents call its public read tools through the browser action bridge."
+  },
+  "theme": {
+    "primary": "#173b2f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "commons_bench",
+        "front_man": "commons_steward",
+        "aliases": [
+          "commons_bench",
+          "commons_steward"
+        ],
+        "url": "commons_bench"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_coop_state",
+      "search_tools",
+      "search_benches",
+      "quote_kit",
+      "stage_kit",
+      "look_up_reservation",
+      "place_reservation",
+      "cancel_reservation"
+    ]
+  }
+}

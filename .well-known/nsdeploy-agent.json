@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "commons_bench",
+  "front_man": "commons_steward",
+  "available": false,
+  "reason": "This is a static Open Agentic Web bundle hosted over HTTPS; peer agents call its public read tools through the browser action bridge."
+}

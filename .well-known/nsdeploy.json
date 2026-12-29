@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "commons_bench",
+      "front_man": "commons_steward",
+      "aliases": [
+        "commons_bench",
+        "commons_steward"
+      ],
+      "url": "commons_bench"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
